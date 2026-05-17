@@ -1,0 +1,5 @@
+{
+  "apiKey": "INSERT_YOUR_TMDB_API_KEY_HERE",
+  "mockMode": false,
+  "apiUrl": "https://api.themoviedb.org/3"
+}

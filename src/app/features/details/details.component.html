@@ -1,0 +1,89 @@
+<div class="animate-in fade-in slide-in-from-bottom-4 duration-1000">
+  @if (facade.isLoading()) {
+    <div class="flex flex-col items-center justify-center py-40 gap-4">
+      <div class="w-12 h-12 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin"></div>
+      <p class="text-slate-400 animate-pulse">Fetching Cinematic Details...</p>
+    </div>
+  } @else if (facade.error()) {
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 p-8 rounded-2xl text-center backdrop-blur-md max-w-md mx-auto mt-20">
+      <p>{{ facade.error() }}</p>
+      <button (click)="retry()" class="mt-4 bg-red-500 text-white px-6 py-2 rounded-xl">Retry</button>
+    </div>
+  } @else if (facade.movie(); as movie) {
+    <section class="relative rounded-3xl overflow-hidden mb-12">
+      <!-- Hero Backdrop -->
+      <div class="absolute inset-0 z-0">
+        <img [src]="posterUrl()" class="w-full h-full object-cover opacity-20 blur-xl scale-110">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+      </div>
+      
+      <div class="relative z-10 p-6 md:p-12 flex flex-col md:flex-row gap-8 items-start">
+        <img [src]="posterUrl()" [alt]="movie.title" 
+          class="w-64 lg:w-80 rounded-2xl shadow-2xl shadow-black/50 border border-slate-700 self-center md:self-auto">
+        
+        <div class="flex-1 space-y-6">
+          <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight">{{ movie.title }}</h1>
+          
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <span class="text-amber-400 font-bold bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">⭐ {{ movie.vote_average | number:'1.1-1' }}</span>
+            <span class="text-slate-400">{{ movie.release_date | date:'longDate' }}</span>
+            <div class="flex gap-2">
+              @for (genre of movie.genres; track genre.id) {
+                <span class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700 text-xs text-slate-300">{{ genre.name }}</span>
+              }
+            </div>
+          </div>
+
+          <button 
+            (click)="toggleWatchlist(movie)"
+            [ngClass]="watchlistService.isInWatchlist(movie.id) ? 'bg-rose-600 shadow-rose-500/20' : 'bg-indigo-600 shadow-indigo-500/20'"
+            class="px-8 py-3 rounded-xl font-bold transition-all shadow-xl hover:scale-105 active:scale-95 flex items-center gap-2">
+            <span>{{ watchlistService.isInWatchlist(movie.id) ? '➖' : '➕' }}</span>
+            {{ watchlistService.isInWatchlist(movie.id) ? 'Remove from Watchlist' : 'Add to Watchlist' }}
+          </button>
+
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-indigo-400">Overview</h3>
+            <p class="text-slate-300 text-lg leading-relaxed max-w-3xl">{{ movie.overview }}</p>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-xl font-bold">Top Cast</h3>
+            <div class="flex flex-wrap gap-6">
+              @for (person of movie.credits.cast.slice(0, 5); track person.id) {
+                <div class="flex items-center gap-3 bg-slate-800/40 p-2 pr-4 rounded-full border border-slate-700/50 backdrop-blur-sm">
+                  <img [src]="person.profile_path ? 'https://image.tmdb.org/t/p/w185' + person.profile_path : 'https://placehold.co/100x100/1e293b/475569?text=Avatar'" 
+                    [alt]="person.name" class="w-12 h-12 rounded-full object-cover border border-slate-600 shadow-sm">
+                  <div class="text-xs">
+                    <p class="font-bold text-slate-100">{{ person.name }}</p>
+                    <p class="text-slate-400">{{ person.character }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl font-black flex items-center gap-3">
+        <span class="w-1.5 h-8 bg-indigo-500 rounded-full"></span>
+        Similar Movies
+      </h2>
+      <div class="flex gap-6 overflow-x-auto pb-8 snap-x scrollbar-hide">
+        @for (similar of movie.recommendations.results; track similar.id) {
+          <div class="snap-start min-w-[200px] max-w-[200px]">
+            <app-movie-card 
+              [movie]="similar"
+              [isWatchlisted]="watchlistService.isInWatchlist(similar.id)"
+              (toggleWatchlist)="toggleWatchlist(similar)">
+            </app-movie-card>
+          </div>
+        } @empty {
+          <p class="text-slate-500 italic">No recommendations available for this title.</p>
+        }
+      </div>
+    </section>
+  }
+</div>

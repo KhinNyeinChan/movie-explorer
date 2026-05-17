@@ -1,0 +1,26 @@
+{
+  "id": 101,
+  "title": "Inception",
+  "overview": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+  "poster_path": "/assets/images/Inception.jpg",
+  "release_date": "2010-07-16",
+  "vote_average": 6.8,
+  "genres": [
+    { "id": 28, "name": "Action" },
+    { "id": 878, "name": "Science Fiction" }
+  ],
+  "credits": {
+    "cast": [
+      { "id": 1, "name": "Leonardo DiCaprio", "character": "Cobb", "profile_path": "/assets/images/Leonardo_DiCaprio.jpg" },
+      { "id": 2, "name": "Joseph Gordon-Levitt", "character": "Arthur", "profile_path": "/assets/images/Joseph_Gordon_Levitt.jpg" },
+      { "id": 3, "name": "Elliot Page", "character": "Ariadne", "profile_path": "/assets/images/Elliot_Page.jpg" },
+      { "id": 4, "name": "Tom Hardy", "character": "Eames", "profile_path": "/assets/images/Tom_Hardy.jpg" },
+      { "id": 5, "name": "Ken Watanabe", "character": "Saito", "profile_path": "/assets/images/Ken_Watanabe.jpg" }
+    ]
+  },
+  "recommendations": {
+    "results": [
+      { "id": 102, "title": "Interstellar", "poster_path": "/assets/images/Interstellar.jpg", "release_date": "2014-11-07", "vote_average": 8.6 }
+    ]
+  }
+}

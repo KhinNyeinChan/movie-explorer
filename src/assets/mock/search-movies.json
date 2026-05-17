@@ -1,0 +1,23 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "id": 101,
+      "title": "Inception",
+      "overview": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+      "poster_path": "/assets/images/Inception.jpg",
+      "release_date": "2010-07-16",
+      "vote_average": 6.8
+    },
+    {
+      "id": 102,
+      "title": "Interstellar",
+      "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+      "poster_path": "/assets/images/Interstellar.jpg",
+      "release_date": "2014-11-07",
+      "vote_average": 8.6
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 2
+}

@@ -1,0 +1,23 @@
+{
+  "id": 102,
+  "title": "Interstellar",
+  "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+  "poster_path": "/assets/images/Interstellar.jpg",
+  "release_date": "2014-11-07",
+  "vote_average": 8.6,
+  "genres": [
+    { "id": 12, "name": "Adventure" },
+    { "id": 878, "name": "Science Fiction" }
+  ],
+  "credits": {
+    "cast": [
+      { "id": 6, "name": "Matthew McConaughey", "character": "Cooper", "profile_path": "/assets/images/Matthew_McConaughey.jpg" },
+      { "id": 7, "name": "Anne Hathaway", "character": "Brand", "profile_path": "/assets/images/Anne_Hathaway.jpg" }
+    ]
+  },
+  "recommendations": {
+    "results": [
+      { "id": 101, "title": "Inception", "poster_path": "/assets/images/Inception.jpg", "release_date": "2010-07-16", "vote_average": 6.8 }
+    ]
+  }
+}

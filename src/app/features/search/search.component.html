@@ -1,0 +1,53 @@
+<div class="space-y-8 animate-in fade-in duration-700">
+  <form [formGroup]="searchForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/40">
+    <div class="relative">
+      <input type="text" formControlName="query" placeholder="Search for movies..." 
+        class="w-full bg-slate-800 border border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all text-slate-100 placeholder:text-slate-500">
+    </div>
+    
+    <select formControlName="year" class="bg-slate-800 border border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-300 cursor-pointer">
+      <option value="">All Years</option>
+      @for (y of [2024, 2023, 2022, 2021, 2020]; track y) {
+        <option [value]="y">{{ y }}</option>
+      }
+    </select>
+
+    <select formControlName="minRating" class="bg-slate-800 border border-slate-800 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-300 cursor-pointer">
+      <option [value]="0">Any Rating</option>
+      <option [value]="5">5+ Stars</option>
+      <option [value]="7">7+ Stars</option>
+      <option [value]="8">8+ Stars</option>
+    </select>
+  </form>
+
+  @if (facade.isLoading()) {
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+      @for (i of [1,2,3,4,5,6,7,8,9,10]; track i) {
+        <div class="aspect-[2/3] bg-slate-800 rounded-xl animate-pulse border border-slate-700"></div>
+      }
+    </div>
+  } @else if (facade.error()) {
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 p-8 rounded-2xl text-center backdrop-blur-md max-w-md mx-auto">
+      <p class="mb-4 font-medium">{{ facade.error() }}</p>
+      <button (click)="retry()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl transition-colors font-bold text-sm">Retry Connection</button>
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+      @for (movie of facade.movies(); track movie.id) {
+        <app-movie-card 
+          [movie]="movie"
+          [isWatchlisted]="watchlistService.isInWatchlist(movie.id)"
+          (toggleWatchlist)="watchlistService.isInWatchlist(movie.id) ? watchlistService.removeFromWatchlist(movie.id) : watchlistService.addToWatchlist(movie)">
+        </app-movie-card>
+      } @empty {
+        @if (searchForm.get('query')?.value) {
+          <div class="col-span-full py-20 text-center">
+            <div class="text-4xl mb-4">🔍</div>
+            <h3 class="text-xl font-bold text-slate-400">No results found for "{{ searchForm.get('query')?.value }}"</h3>
+            <p class="text-slate-500">Try adjusting your keywords or filters.</p>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>
